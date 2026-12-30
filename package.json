@@ -13,7 +13,7 @@
     "e2e": "playwright test",
     "size-check": "node scripts/size-check.mjs",
     "gates": "npm run typecheck && npm test && npm run sim && npm run size-check && npm run tasks:check && npm run build && npm run e2e",
-    "android:sync": "npm run build && cap sync android",
+    "android:sync": "vite build --mode android && cap sync android",
     "tasks:check": "node scripts/check-tasks.mjs",
     "tasks:next": "node scripts/next-task.mjs"
   },

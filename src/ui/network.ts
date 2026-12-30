@@ -166,7 +166,10 @@ interface Packet {
 
 function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>): SVGElementTagNameMap[K] {
   const e = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'style') e.style.cssText = String(v); // the web CSP blocks style attributes
+    else e.setAttribute(k, String(v));
+  }
   return e;
 }
 
