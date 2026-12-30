@@ -15,7 +15,10 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   if (props.class) e.className = props.class;
   if (props.text !== undefined) e.textContent = props.text;
   if (props.testId) e.dataset.testid = props.testId;
-  for (const [k, v] of Object.entries(props.attrs ?? {})) e.setAttribute(k, v);
+  for (const [k, v] of Object.entries(props.attrs ?? {})) {
+    if (k === 'style') e.style.cssText = v; // the web CSP blocks style attributes
+    else e.setAttribute(k, v);
+  }
   e.append(...children);
   return e;
 }

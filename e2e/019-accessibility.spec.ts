@@ -34,7 +34,7 @@ test('larger text: the layout scales and never scrolls sideways', async ({ page 
   await page.goto('/');
   for (let i = 0; i < 12; i++) await page.getByTestId('hub').click();
   const base = await page.locator('.card-title').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; }); // inline <style> is blocked by the CSP
   const big = await page.locator('.card-title').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(big).toBeCloseTo(base * 2, 0);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
